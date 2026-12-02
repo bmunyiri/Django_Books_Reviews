@@ -9,5 +9,5 @@ Here are some screenshots of the application in action:
 
 Here are some screenshots of the application in action:
 
-### Home Page
+### Create an entry into the database table by way of Django's command-line shell
 ![Home Page](screenshots/Publisher_model_instance..png)
