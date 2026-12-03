@@ -41,25 +41,25 @@ class Book(models.Model):
        Publisher,
         on_delete=models.CASCADE,
          )
-    contributors = models.ManyToManyField(
-        'contributors',
+    contributor = models.ManyToManyField(
+        'Contributor',
         through='BookContributor',
           )
 def __str__(self):
         return self.title
 
-class contributors(models.Model):
+class Contributor(models.Model):
     """A contributor to a book, e.g. author, editor,
 co-author."""
-    first_name = models.CharField(
+    first_names = models.CharField(
         max_length=50,
         help_text="The name of the contributor."
     )
-    last_name = models.CharField(
+    last_names = models.CharField(
         max_length=50,  
         help_text="The last name of the contributor."
     )
-    emil = models.EmailField(
+    email = models.EmailField(
         blank=True,
         help_text="The contributor's email address."
     )
@@ -69,15 +69,15 @@ def __str__(self):
 
 class BookContributor(models.Model):
     """A contributor to a book, e.g. author, editor, co-author."""
-    class BookContributorRole(models.TextChoices):
+    class BookContributorRoles(models.TextChoices):
         AUTHOR = 'AUTHOR', 'Author'
         CO_AUTHOR = 'CO_AUTHOR', 'Co-Author'
         EDITOR = 'EDITOR', 'Editor'
 
     book=models.ForeignKey(Book, on_delete=models.CASCADE)
-    contributor = models.ForeignKey(contributors, on_delete=models.CASCADE)
+    contributor = models.ForeignKey(Contributor, on_delete=models.CASCADE)
     role = models.CharField(
-        verbose_name="The role this contributor played in the book.", choices=BookContributorRole.choices, max_length=20,)
+        verbose_name="The role this contributor played in the book.", choices=BookContributorRoles.choices, max_length=20,)
     
 
     
