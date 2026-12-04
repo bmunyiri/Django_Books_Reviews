@@ -7,9 +7,6 @@ class Publisher(models.Model):
     """A Company that publishes books. """
     name = models.CharField(
         max_length=50,
-        null=True, 
-        blank=True,
-        default=1,
         help_text="The name of the publisher.")
     
     website = models.URLField(
@@ -45,6 +42,9 @@ class Book(models.Model):
         'Contributor',
         through='BookContributor',
           )
+
+
+
 def __str__(self):
         return self.title
 
@@ -64,8 +64,8 @@ co-author."""
         help_text="The contributor's email address."
     )
 
-def __str__(self):
-        return self.first_name
+    def __str__(self):
+        return f"{self.first_names} {self.last_names}"
 
 class BookContributor(models.Model):
     """A contributor to a book, e.g. author, editor, co-author."""
@@ -78,6 +78,10 @@ class BookContributor(models.Model):
     contributor = models.ForeignKey(Contributor, on_delete=models.CASCADE)
     role = models.CharField(
         verbose_name="The role this contributor played in the book.", choices=BookContributorRoles.choices, max_length=20,)
+
+    def __str__(self):
+        # This will print something like "J.K. Rowling - AUTHOR - Harry Potter"
+        return f"{self.contributor} - {self.role} - {self.book}"
     
 
     
@@ -98,6 +102,9 @@ class Review(models.Model):
     book = models.ForeignKey(
         Book, on_delete=models.CASCADE,
         help_text="The Book that this review is for.")
+
+    def __str__(self):
+        return f"Review of {self.book} by {self.creator}"
      
     
 
