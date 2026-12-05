@@ -14,7 +14,7 @@ Here are some screenshots of the application in action:
 ### Creating records for a many-to-one relationship in Django's command-line shell
 ```
 >>> from reviews.models import Book, Publisher
->>> publisher = Publisher.objects.get(name='Packt Publishing')
+>>> publisher = Publisher.objects.get(name='Falcon Fiction')
 >>> from datetime import date
 >>> from datetime import date
 ```
