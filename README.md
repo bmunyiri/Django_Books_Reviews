@@ -10,7 +10,7 @@ Here are some screenshots of the application in action:
 Here are some screenshots of the application in action:
 
 ### Create an entry into the database table by way of Django's command-line shell
-![Home Page](screenshots/Publisher_model_instance.png)
+![Home Page](screenshots/Publisher_model_instance..png)
 ### Creating records for a many-to-one relationship in Django's command-line shell
 ```
 >>> from reviews.models import Book, Publisher
