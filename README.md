@@ -23,3 +23,14 @@ Here are some screenshots of the application in action:
 >>> publisher=publisher)
 ```
 ![Home Page](screenshots/new_book.png)
+### Added a Publisher List Page and some CSS
+```
+reviews/
+├── static/
+│   └── css/
+│       └── style.css
+├── templates/
+│   ├── base.html
+│   └── publisher_list.html
+```
+![Home Page](screenshots/publisher_list.png)
