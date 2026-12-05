@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Publisher List | Bookr{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Our Publishers</h1>
+    <p>Discover the companies bringing you the world's best literature.</p>
+</div>
+
+<div class="card-grid">
+    <!-- Notice it says 'publishers', not 'object_list' -->
+    {% for publisher in publishers %}
+    <div class="card">
+        <h2 class="card-title">{{ publisher.name }}</h2>
+        <div class="card-body">
+            <p><strong>Website:</strong> <a href="{{ publisher.website }}" target="_blank">{{ publisher.website }}</a>
+            </p>
+            <p><strong>Email:</strong> {{ publisher.email }}</p>
+        </div>
+    </div>
+    {% empty %}
+    <p>No publishers found in the database yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

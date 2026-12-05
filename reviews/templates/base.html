@@ -1,15 +1,46 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover and review books with Bookr.">
+
+    <!-- Connect to the CSS file we will create next -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <title>{% block title %}Bookr{% endblock %}</title>
 </head>
 
 <body>
-    {% block content %}
-    <h1>Welcome To Bookr</h1>
-    {% endblock %}
+
+    <!-- Modern Navigation Bar -->
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="logo">Bookr<span>.</span></a>
+            <nav class="main-nav">
+                <a href="/publishers/">Publishers</a>
+                <!-- We will add links for Books and Reviews here later -->
+                <a href="/admin/" class="btn-admin">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container site-content">
+        {% block content %}
+        <!-- Child templates will inject their content here -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 Bookr. All rights reserved.</p>
+        </div>
+    </footer>
+
 </body>
 
 </html>
