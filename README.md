@@ -34,3 +34,6 @@ reviews/
 │   └── publisher_list.html
 ```
 ![Home Page](screenshots/publisher_list.png)
+
+### Retrieved Publishers' names and Emails Only
+![index Page](screenshots/publishers_emails.png)
