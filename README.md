@@ -40,7 +40,7 @@ reviews/
 
 ### Do not Delete Contributors
 The on_delete behaviour is set to models.PROTECT
-![index Page](screenshots/models.PROTECT.png)
+![conributors model](screenshots/model_protect.png)
 
 ### Cannot Delete Contributors
-![index Page](screenshots/contributor_protected_from_delete.png)
+![Delete Contributors Page](screenshots/contributor_protected_from_delete.png)
