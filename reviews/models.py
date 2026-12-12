@@ -44,7 +44,6 @@ class Book(models.Model):
           )
 
 
-
 def __str__(self):
         return self.title
 
@@ -75,16 +74,15 @@ class BookContributor(models.Model):
         EDITOR = 'EDITOR', 'Editor'
 
     book=models.ForeignKey(Book, on_delete=models.CASCADE)
-    contributor = models.ForeignKey(Contributor, on_delete=models.CASCADE)
+    contributor = models.ForeignKey(Contributor, on_delete=models.PROTECT)
     role = models.CharField(
         verbose_name="The role this contributor played in the book.", choices=BookContributorRoles.choices, max_length=20,)
 
     def __str__(self):
         # This will print something like "J.K. Rowling - AUTHOR - Harry Potter"
         return f"{self.contributor} - {self.role} - {self.book}"
-    
 
-    
+
 class Review(models.Model):
     content = models.TextField(
         help_text="The Review text.")
@@ -105,7 +103,3 @@ class Review(models.Model):
 
     def __str__(self):
         return f"Review of {self.book} by {self.creator}"
-     
-    
-
-
