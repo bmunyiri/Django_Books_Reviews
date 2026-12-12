@@ -3,7 +3,9 @@ from .models import Publisher
 
 def index(request):
     name="Bernard"
-    return render(request, 'base.html',{"name":name})
+    publishers= Publisher.objects.all()
+    context={"publishers":publishers}
+    return render(request, 'index.html',context)
 
 
 from django.views.generic import ListView
