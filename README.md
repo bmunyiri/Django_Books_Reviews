@@ -37,3 +37,10 @@ reviews/
 
 ### Retrieved Publishers' names and Emails Only
 ![index Page](screenshots/publishers_emails.png)
+
+### Do not Delete Contributors
+The on_delete behaviour is set to models.PROTECT
+![index Page](screenshots/models.PROTECT.png)
+
+### Cannot Delete Contributors
+![index Page](screenshots/contributor_protected_from_delete.png)
